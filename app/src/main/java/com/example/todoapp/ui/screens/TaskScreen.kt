@@ -55,9 +55,9 @@ fun TaskScreen(
         )
     }
 
-    if (showDeleteConfirmation) {
+    if (showDeleteConfirmation && task != null) {
         DeleteTaskConfirmationDialog(
-            task = task!!,
+            task = task,
             onDismiss = { showDeleteConfirmation = false },
             onConfirm = {
                 viewModel.deleteTask(task)
