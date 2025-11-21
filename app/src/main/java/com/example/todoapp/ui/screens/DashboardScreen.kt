@@ -140,7 +140,7 @@ fun DashboardScreen(
                 )
             }
         }
-    ) {
+    ) { 
         Scaffold(
             topBar = {
                 TopAppBar(
@@ -197,32 +197,52 @@ fun DashboardScreen(
                 }
             }
         ) { innerPadding ->
-            LazyColumn(
+            val filteredTasks = tasks.filter { it.collectionId == selectedCollectionId }
+
+            Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
                     .padding(16.dp)
             ) {
-                val filteredTasks = tasks.filter { it.collectionId == selectedCollectionId }
+                val title = collections.find { it.id == selectedCollectionId }?.name ?: "Tasks"
+                Text(
+                    title,
+                    style = MaterialTheme.typography.headlineMedium,
+                    modifier = Modifier.padding(bottom = 16.dp)
+                )
 
-                item {
-                    val title = collections.find { it.id == selectedCollectionId }?.name ?: "Tasks"
-                    Text(
-                        title,
-                        style = MaterialTheme.typography.headlineMedium,
-                        modifier = Modifier.padding(bottom = 16.dp)
-                    )
-                }
-
-                items(filteredTasks) { task ->
-                    TaskItem(
-                        task = task,
-                        onTaskClick = { navController.navigate("task_detail/${task.id}") },
-                        onStatusChange = {
-                            viewModel.updateTask(task.copy(status = it))
+                if (filteredTasks.isEmpty()) {
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.SentimentVerySatisfied,
+                            contentDescription = "All tasks done!",
+                            modifier = Modifier.size(128.dp),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Text(
+                            "All clear! Nothing to see here.",
+                            style = MaterialTheme.typography.headlineSmall
+                        )
+                    }
+                } else {
+                    LazyColumn(modifier = Modifier.fillMaxSize()) {
+                        items(filteredTasks) { task ->
+                            TaskItem(
+                                task = task,
+                                onTaskClick = { navController.navigate("task_detail/${task.id}") },
+                                onStatusChange = {
+                                    viewModel.updateTask(task.copy(status = it))
+                                }
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
                         }
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    }
                 }
             }
         }
