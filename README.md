@@ -1,40 +1,22 @@
-# Android To-Do App
+# TaskMan
 
-A beautiful, modern To-Do application built with Kotlin and Jetpack Compose.
+TaskMan is a simple yet powerful to-do list app that helps you stay organized and on top of your tasks. With a clean, intuitive interface, you can easily manage your daily to-dos, organize them into collections, and set reminders to ensure you never miss a deadline.
 
 ## Features
-- **Create Tasks**: Add tasks with titles, summaries, and due dates.
-- **Task Status**: Mark tasks as TODO, IN PROGRESS, or DONE.
-- **Collections**: Group tasks into collections.
-- **Notifications**: Get reminded 3 hours before a task is due.
-- **Dashboard**: Prioritize and view your tasks.
-- **Local Storage**: All data is stored locally using Room Database.
-- **Import/Export**: Backup your data to a JSON file.
 
-## How to Build and Install
+*   **Task Management:** Quickly add, edit, and delete tasks. Mark tasks as complete with a single tap.
+*   **Collections:** Organize your tasks into collections for better management. Create, rename, and delete collections as needed.
+*   **Reminders:** Set reminders for your tasks to get notified before they are due. You can set a specific due date and time, or choose from daily, weekly, or monthly reminders.
+*   **Image Attachments:** Add images to your tasks to provide more context. You can easily add, change, or remove images from your tasks.
+*   **Light/Dark Mode:** Choose between a light and dark theme for a comfortable viewing experience.
+*   **Import/Export:** Easily back up and restore your tasks and collections with the import/export feature.
 
-### Prerequisites
-- Android Studio Hedgehog or later.
-- JDK 17 or later.
+## Getting Started
 
-### Steps
-1. **Open the Project**:
-   - Open Android Studio.
-   - Select "Open" and navigate to the `TodoApp` directory.
+1.  Clone the repository.
+2.  Open the project in Android Studio.
+3.  Build and run the app on an emulator or a physical device.
 
-2. **Sync Gradle**:
-   - Android Studio should automatically sync the project. If not, click "File" > "Sync Project with Gradle Files".
+## Contributing
 
-3. **Run the App**:
-   - Connect your Android device or start an Emulator.
-   - Click the "Run" button (green play icon) in the toolbar.
-
-### Export/Import Data
-- **Export**: Go to the Dashboard, tap the 3-dot menu, and select "Export Data". The file will be saved to `Android/data/com.example.todoapp/files/todo_backup.json`.
-- **Import**: Tap the 3-dot menu and select "Import Data". Ensure the backup file exists in the same location.
-
-## Architecture
-- **MVVM**: Model-View-ViewModel pattern.
-- **Jetpack Compose**: Modern UI toolkit.
-- **Room**: Local database.
-- **WorkManager**: Background task scheduling for notifications.
+Contributions are welcome! If you have any ideas, suggestions, or bug reports, please open an issue or create a pull request.
