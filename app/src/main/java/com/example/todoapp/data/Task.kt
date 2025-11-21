@@ -9,6 +9,12 @@ enum class TaskStatus {
     DONE
 }
 
+enum class ReminderType {
+    DAILY,
+    WEEKLY,
+    MONTHLY
+}
+
 @Entity(tableName = "tasks")
 data class Task(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -16,7 +22,8 @@ data class Task(
     val summary: String,
     val status: TaskStatus = TaskStatus.TODO,
     val dueDate: Long? = null, // Timestamp in milliseconds
-    val reminderInterval: Long? = null, // Interval in milliseconds
+    val reminderType: ReminderType? = null,
+    val reminderValue: Int? = null, // Day of week, day of month, or hour of day
     val collectionId: Long? = null,
     val createdAt: Long = System.currentTimeMillis()
 )

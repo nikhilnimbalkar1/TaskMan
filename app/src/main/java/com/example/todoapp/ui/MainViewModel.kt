@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.todoapp.data.AppDatabase
 import com.example.todoapp.data.Collection
 import com.example.todoapp.data.DataRepository
+import com.example.todoapp.data.ReminderType
 import com.example.todoapp.data.Task
 import com.example.todoapp.logic.NotificationScheduler
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,7 +33,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _selectedCollectionId = MutableStateFlow<Long?>(null)
     val selectedCollectionId: StateFlow<Long?> = _selectedCollectionId.asStateFlow()
 
-    private val _darkTheme = MutableStateFlow(false)
+    private val _darkTheme = MutableStateFlow(true)
     val darkTheme: StateFlow<Boolean> = _darkTheme.asStateFlow()
 
     init {
@@ -61,32 +62,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _darkTheme.value = isDark
     }
 
-    fun addTask(title: String, summary: String, dueDate: Long?, reminderInterval: Long?, collectionId: Long?) {
+    fun addTask(title: String, summary: String, dueDate: Long?, reminderType: ReminderType?, reminderValue: Int?, collectionId: Long?) {
         viewModelScope.launch {
             val task = Task(
                 title = title,
                 summary = summary,
                 dueDate = dueDate,
-                reminderInterval = reminderInterval,
+                reminderType = reminderType,
+                reminderValue = reminderValue,
                 collectionId = collectionId
             )
             val id = repository.insertTask(task)
-            
-            if (dueDate != null) {
-                notificationScheduler.scheduleNotification(id, title, summary, dueDate)
-            }
+            scheduleNotification(id, title, summary, dueDate, reminderType, reminderValue)
         }
     }
 
     fun updateTask(task: Task) {
         viewModelScope.launch {
             repository.updateTask(task)
-            if (task.dueDate != null) {
-                notificationScheduler.cancelNotification(task.id)
-                notificationScheduler.scheduleNotification(task.id, task.title, task.summary, task.dueDate)
-            } else {
-                notificationScheduler.cancelNotification(task.id)
-            }
+            scheduleNotification(task.id, task.title, task.summary, task.dueDate, task.reminderType, task.reminderValue)
         }
     }
 
@@ -124,6 +118,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun importData(file: File) {
         viewModelScope.launch {
             repository.importData(file)
+        }
+    }
+
+    private fun scheduleNotification(id: Long, title: String, summary: String, dueDate: Long?, reminderType: ReminderType?, reminderValue: Int?) {
+        notificationScheduler.cancelNotification(id)
+        if (dueDate != null) {
+            notificationScheduler.scheduleNotification(id, title, summary, dueDate)
+        } else if (reminderType != null && reminderValue != null) {
+            notificationScheduler.scheduleRepeatingNotification(id, title, summary, reminderType, reminderValue)
         }
     }
 }
