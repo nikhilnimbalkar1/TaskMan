@@ -1,20 +1,25 @@
 package com.example.todoapp.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import coil.compose.rememberAsyncImagePainter
 import com.example.todoapp.data.Collection
 import com.example.todoapp.data.Task
 import com.example.todoapp.data.TaskStatus
@@ -324,6 +329,18 @@ fun TaskItem(
                         color = MaterialTheme.colorScheme.error
                     )
                 }
+            }
+            
+            task.imageUri?.let {
+                Spacer(modifier = Modifier.width(16.dp))
+                Image(
+                    painter = rememberAsyncImagePainter(it),
+                    contentDescription = "Task image",
+                    modifier = Modifier
+                        .size(56.dp)
+                        .clip(CircleShape),
+                    contentScale = ContentScale.Crop
+                )
             }
         }
     }

@@ -24,6 +24,7 @@ data class Task(
     val dueDate: Long? = null, // Timestamp in milliseconds
     val reminderType: ReminderType? = null,
     val reminderValue: Int? = null, // Day of week, day of month, or hour of day
+    val imageUri: String? = null,
     val collectionId: Long? = null,
     val createdAt: Long = System.currentTimeMillis()
 )

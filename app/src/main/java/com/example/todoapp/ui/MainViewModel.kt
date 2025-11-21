@@ -62,7 +62,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _darkTheme.value = isDark
     }
 
-    fun addTask(title: String, summary: String, dueDate: Long?, reminderType: ReminderType?, reminderValue: Int?, collectionId: Long?) {
+    fun addTask(
+        title: String, 
+        summary: String, 
+        dueDate: Long?, 
+        reminderType: ReminderType?, 
+        reminderValue: Int?, 
+        imageUri: String?, 
+        collectionId: Long?
+    ) {
         viewModelScope.launch {
             val task = Task(
                 title = title,
@@ -70,6 +78,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 dueDate = dueDate,
                 reminderType = reminderType,
                 reminderValue = reminderValue,
+                imageUri = imageUri,
                 collectionId = collectionId
             )
             val id = repository.insertTask(task)
